@@ -69,5 +69,3 @@ bundle exec jekyll serve
 ## 联系
 
 邮箱：<buyirat@qq.com>
-
-彩蛋：[/soul.html](https://liubai190.github.io/soul.html)
