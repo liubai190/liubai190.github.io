@@ -33,7 +33,7 @@ title: 关于
 
 ·2026.9 在伟大的AI之力的加持下，第三版又往前糊了一大截。首页放了个骰子，文章底部补了上一篇／下一篇，正文换成「屏显臻宋」；补上了搜索框和评论区。移动端也略有适配。
 
-·2026.10 在全知全能的AI之力的加持下，做出了梦寐以求的[四界大战](https://liubai190.github.io/chess4/)，还顺手搓出了[翻翻棋](https://liubai190.github.io/DarkChess/)和[串串香](https://liubai190.github.io/ChessChess/)，甚是满意！
+·2026.10 在全知全能的AI之力的加持下，做出了梦寐以求的[四界大战](https://liubai190.github.io/chess/chess4/)，还顺手搓出了[翻翻棋](https://liubai190.github.io/chess/DarkChess/)和[串串香](https://liubai190.github.io/chess/ChessChess/)，甚是满意！
 
 ### 写作&AI
 
