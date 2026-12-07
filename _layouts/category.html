@@ -1,15 +1,37 @@
 ---
 layout: default
 ---
+{%- comment -%}
+  分类页的唯一真相是 _data/categories.yml。
+
+  文件名（stars.md）就是 slug → 由 slug 查出分类名 → 标题与列表归属都用查出来的名字算。
+  本文件不再读 page.cat_name（已删除）：它是分类名在站内的第三份拷贝，
+  写错一个字（多一个空格也算）列表就静默变空，而且页面上看不出哪里错了。
+
+  page.title 只留给 <title> 标签（浏览器标签页）用；页面上显示的大标题一律取 _data。
+  两者对不上时页面照常出，但会留一条 HTML 注释，_verify_cat_source.py 会拦下来。
+{%- endcomment -%}
+{%- assign cat_slug = page.path | split: "/" | last | remove: ".md" -%}
+{%- assign cat_hit = site.data.categories | where: "slug", cat_slug | first -%}
+{%- if cat_hit -%}
+  {%- assign cat_name = cat_hit.name -%}
+{%- else -%}
+  {%- assign cat_name = page.title -%}
+  <!-- 分类配置缺失：category/{{ cat_slug }}.md 的文件名不在 _data/categories.yml 的 slug 里，已回退用 page.title -->
+{%- endif -%}
+{%- if page.title and page.title != cat_name -%}
+  <!-- 分类名不一致：本页 title 是「{{ page.title }}」，_data/categories.yml 里对应 slug 的 name 是「{{ cat_name }}」 -->
+{%- endif -%}
+{%- assign cat_posts = site.categories[cat_name] -%}
 
 <div class="category-page">
-  <h1>{{ page.title }}</h1>
+  <h1>{{ cat_name }}</h1>
   {%- if page.note -%}
   <p class="category-note">{{ page.note }}</p>
   {%- endif -%}
 
   <ul class="post-list">
-    {%- for post in site.categories[page.cat_name] -%}
+    {%- for post in cat_posts -%}
     <li>
       <h3>
         <a class="post-link" href="{{ post.url | relative_url }}">

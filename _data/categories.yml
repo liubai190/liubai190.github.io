@@ -1,3 +1,15 @@
+# 分类清单 · 唯一真相
+#
+# 这里决定三件事，改完全站跟着走：
+#   1. slug —— 页头导航链接（/category/<slug>），必须与 category/<slug>.md 的文件名一致
+#   2. name —— 分类页大标题，同时是 site.categories 的键
+#              （必须与文章 front matter 里 category: 的写法逐字相同，多一个空格就归不到类）
+#   3. 顺序 —— 页头导航的排列顺序
+#
+# 加一个分类 = 在这里加两行 + 新建 category/<slug>.md（front matter 只写 layout 和 title）
+#
+# 核对脚本：python _verify_cat_source.py（核 slug↔文件名、name↔title、文章数↔site.categories）
+
 - name: 星辰大海
   slug: stars
 
