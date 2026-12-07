@@ -4,6 +4,10 @@
 #   1. slug —— 页头导航链接（/category/<slug>），必须与 category/<slug>.md 的文件名一致
 #   2. name —— 分类页大标题，同时是 site.categories 的键
 #              （必须与文章 front matter 里 category: 的写法逐字相同，多一个空格就归不到类）
+#              改 name 会改掉该分类【全部文章的 URL】：站里没配 permalink，走 minima 默认的
+#              /:categories/:year/:month/:day/:title，URL 里直接是中文分类名，例如
+#              /其他/2026/11/13/A-Day-in-Chaos.html。giscus 用 mapping=pathname 认评论，
+#              URL 一变评论就断（旧评论留在旧路径上）。真要改，得同时想好旧地址怎么办。
 #   3. 顺序 —— 页头导航的排列顺序
 #
 # 加一个分类 = 在这里加两行 + 新建 category/<slug>.md（front matter 只写 layout 和 title）
